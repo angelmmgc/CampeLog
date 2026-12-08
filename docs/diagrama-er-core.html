@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>LAYOUT OK</title>
+<style>
+  :root {
+    --bg: #f8f1e3; --card: #fffbf4; --fg: #102515; --muted: #5a6857;
+    --primary: #1f4d32; --accent: #e8721c; --border: #dad0bb; --line: #6b7a68;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1000px; height: 1180px; overflow: hidden;
+    background: var(--bg); color: var(--fg);
+    font-family: "DejaVu Sans", Arial, sans-serif; }
+  .canvas { position: relative; width: 1000px; height: 1180px; }
+  svg.wires { position: absolute; inset: 0; width: 1000px; height: 1180px; z-index: 0; }
+  h1 { position: absolute; left: 40px; top: 28px; margin: 0; font-size: 30px;
+    color: var(--primary); }
+  .subtitle { position: absolute; left: 40px; top: 72px; margin: 0;
+    font-size: 18px; color: var(--muted); }
+  .entity, .relation { position: absolute; z-index: 1; }
+  .entity { background: var(--card); border: 2px solid var(--primary);
+    border-radius: 12px; padding: 0 10px; }
+  .entity .name { margin: 8px 0 6px; font-size: 20px; font-weight: bold;
+    color: var(--primary); text-align: center; }
+  .entity .attr { font-size: 16px; line-height: 1.22; color: var(--fg); }
+  .entity .pk { text-decoration: underline; font-weight: 600; }
+  .entity .fk { color: var(--muted); }
+  .relation { display: grid; place-items: center; text-align: center;
+    background: var(--accent); color: #fff; font-size: 15px; font-weight: bold;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .legend { position: absolute; left: 40px; bottom: 76px; right: 40px;
+    border-top: 1px solid var(--border); padding-top: 10px; }
+  .legend .line { font-size: 15px; color: var(--muted); margin: 0 0 5px; }
+  .legend .note { font-size: 15px; color: var(--fg); margin: 0 0 3px;
+    padding-left: 16px; position: relative; }
+  .legend .note::before { content: ""; position: absolute; left: 0; top: 7px;
+    width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <h1>Modelo E/R de CamperLog (1): identidad, incidencias y seguimiento</h1>
+  <p class="subtitle">Entidades en rectángulos · relaciones en rombos · PK subrayada · FK entre paréntesis</p>
+  <svg class="wires" id="wires"></svg>
+  <div class="entity" style="left:40px;top:180px;width:190px;height:145px"><div class="name">roles</div><div class="attr pk">id (PK)</div><div class="attr ">nombre (UQ)</div><div class="attr ">descripcion</div></div>
+<div class="entity" style="left:40px;top:430px;width:190px;height:145px"><div class="name">permisos</div><div class="attr pk">id (PK)</div><div class="attr ">codigo (UQ)</div><div class="attr ">descripcion</div></div>
+<div class="entity" style="left:40px;top:680px;width:190px;height:115px"><div class="name">rol_permisos</div><div class="attr pk">rol_id (PK,FK)</div><div class="attr pk">permiso_id (PK,FK)</div></div>
+<div class="entity" style="left:340px;top:180px;width:220px;height:190px"><div class="name">usuarios</div><div class="attr pk">id (PK)</div><div class="attr fk">rol_id (FK)</div><div class="attr ">nombre</div><div class="attr ">email (UQ)</div><div class="attr ">password_hash</div><div class="attr ">created_at</div><div class="attr ">estado</div></div>
+<div class="entity" style="left:340px;top:410px;width:220px;height:160px"><div class="name">incidencias</div><div class="attr pk">id (PK)</div><div class="attr fk">usuario_id (FK)</div><div class="attr ">titulo</div><div class="attr ">descripcion</div><div class="attr ">estado</div><div class="attr ">prioridad</div><div class="attr ">creado</div></div>
+<div class="entity" style="left:340px;top:600px;width:270px;height:200px"><div class="name">viajes</div><div class="attr pk">id (PK)</div><div class="attr fk">vehiculo_id (FK)</div><div class="attr ">nombre</div><div class="attr ">destino</div><div class="attr ">inicio</div><div class="attr ">fin</div><div class="attr ">km</div><div class="attr ">finalizado</div><div class="attr ">notas</div></div>
+<div class="entity" style="left:660px;top:180px;width:300px;height:220px"><div class="name">vehiculos</div><div class="attr pk">id (PK)</div><div class="attr fk">usuario_id (FK)</div><div class="attr ">marca</div><div class="attr ">modelo</div><div class="attr ">matricula (UQ)</div><div class="attr ">anio</div><div class="attr ">dimensiones</div><div class="attr ">mma</div><div class="attr ">km_actual</div></div>
+<div class="entity" style="left:695px;top:500px;width:290px;height:160px"><div class="name">rutas</div><div class="attr pk">id (PK)</div><div class="attr fk">viaje_id (FK)</div><div class="attr ">inicio</div><div class="attr ">fin</div><div class="attr ">km</div></div>
+<div class="entity" style="left:695px;top:740px;width:290px;height:190px"><div class="name">posiciones_gps</div><div class="attr pk">ruta_id (PK,FK)</div><div class="attr pk">marca_tiempo (PK)</div><div class="attr ">latitud</div><div class="attr ">longitud</div><div class="attr ">precision_m</div></div>
+<div class="relation" style="left:235px;top:225px;width:100px;height:70px">ASIGNA</div>
+<div class="relation" style="left:235px;top:350px;width:100px;height:70px">ASIGNA N:M</div>
+<div class="relation" style="left:565px;top:230px;width:90px;height:70px">REGISTRA</div>
+<div class="relation" style="left:565px;top:390px;width:80px;height:60px">ABRE</div>
+<div class="relation" style="left:565px;top:480px;width:90px;height:70px">REALIZA</div>
+<div class="relation" style="left:615px;top:560px;width:75px;height:65px">CONTIENE</div>
+<div class="relation" style="left:800px;top:667px;width:80px;height:62px">REGISTRA</div>
+  <div class="legend">
+    <p class="line">Rectángulo = entidad · rombo = relación · subrayado = clave primaria · (FK) = clave foránea · (UQ) = valor único.</p>
+    <p class="note">ASIGNA entre roles y permisos es N:M: se resuelve con rol_permisos (PK compuesta).</p><p class="note">Cada incidencia de soporte la abre un usuario; el administrador gestiona su ciclo.</p><p class="note">posiciones_gps usa PK compuesta (ruta_id, marca_tiempo): un instante no se repite en una ruta.</p>
+  </div>
+</div>
+<script>
+const DATA = {"title": "Modelo E/R de CamperLog (1): identidad, incidencias y seguimiento", "subtitle": "Entidades en rectángulos · relaciones en rombos · PK subrayada · FK entre paréntesis", "size": [1000, 1180], "entities": [{"id": "roles", "x": 40, "y": 180, "w": 190, "h": 145, "attrs": ["id (PK)", "nombre (UQ)", "descripcion"]}, {"id": "permisos", "x": 40, "y": 430, "w": 190, "h": 145, "attrs": ["id (PK)", "codigo (UQ)", "descripcion"]}, {"id": "rol_permisos", "x": 40, "y": 680, "w": 190, "h": 115, "attrs": ["rol_id (PK,FK)", "permiso_id (PK,FK)"]}, {"id": "usuarios", "x": 340, "y": 180, "w": 220, "h": 190, "attrs": ["id (PK)", "rol_id (FK)", "nombre", "email (UQ)", "password_hash", "created_at", "estado"]}, {"id": "incidencias", "x": 340, "y": 410, "w": 220, "h": 160, "attrs": ["id (PK)", "usuario_id (FK)", "titulo", "descripcion", "estado", "prioridad", "creado"]}, {"id": "viajes", "x": 340, "y": 600, "w": 270, "h": 200, "attrs": ["id (PK)", "vehiculo_id (FK)", "nombre", "destino", "inicio", "fin", "km", "finalizado", "notas"]}, {"id": "vehiculos", "x": 660, "y": 180, "w": 300, "h": 220, "attrs": ["id (PK)", "usuario_id (FK)", "marca", "modelo", "matricula (UQ)", "anio", "dimensiones", "mma", "km_actual"]}, {"id": "rutas", "x": 695, "y": 500, "w": 290, "h": 160, "attrs": ["id (PK)", "viaje_id (FK)", "inicio", "fin", "km"]}, {"id": "posiciones_gps", "x": 695, "y": 740, "w": 290, "h": 190, "attrs": ["ruta_id (PK,FK)", "marca_tiempo (PK)", "latitud", "longitud", "precision_m"]}], "relations": [{"id": "asigna_usuario", "x": 235, "y": 225, "w": 100, "h": 70, "label": "ASIGNA"}, {"id": "asigna_permiso", "x": 235, "y": 350, "w": 100, "h": 70, "label": "ASIGNA N:M"}, {"id": "registra_vehiculo", "x": 565, "y": 230, "w": 90, "h": 70, "label": "REGISTRA"}, {"id": "abre", "x": 565, "y": 390, "w": 80, "h": 60, "label": "ABRE"}, {"id": "realiza", "x": 565, "y": 480, "w": 90, "h": 70, "label": "REALIZA"}, {"id": "contiene", "x": 615, "y": 560, "w": 75, "h": 65, "label": "CONTIENE"}, {"id": "registra_gps", "x": 800, "y": 667, "w": 80, "h": 62, "label": "REGISTRA"}], "links": [{"from": "roles", "rel": "asigna_usuario", "to": "usuarios", "a": "1", "b": "N"}, {"from": "roles", "rel": "asigna_permiso", "to": "permisos", "a": "N", "b": "M"}, {"from": "usuarios", "rel": "registra_vehiculo", "to": "vehiculos", "a": "1", "b": "N"}, {"from": "usuarios", "rel": "abre", "to": "incidencias", "a": "1", "b": "N"}, {"from": "vehiculos", "rel": "realiza", "to": "viajes", "a": "1", "b": "N"}, {"from": "viajes", "rel": "contiene", "to": "rutas", "a": "1", "b": "N"}, {"from": "rutas", "rel": "registra_gps", "to": "posiciones_gps", "a": "1", "b": "N"}], "notes": ["ASIGNA entre roles y permisos es N:M: se resuelve con rol_permisos (PK compuesta).", "Cada incidencia de soporte la abre un usuario; el administrador gestiona su ciclo.", "posiciones_gps usa PK compuesta (ruta_id, marca_tiempo): un instante no se repite en una ruta."]};
+const SVG_NS = "http://www.w3.org/2000/svg";
+const wires = document.getElementById("wires");
+
+function box(id) {
+  return DATA.entities.find(e => e.id === id) || DATA.relations.find(r => r.id === id);
+}
+function center(b) { return { x: b.x + b.w / 2, y: b.y + b.h / 2 }; }
+function attach(from, to) {
+  const a = center(from), b = center(to);
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const sx = Math.abs(dx) < 0.001 ? Infinity : (from.w / 2) / Math.abs(dx);
+  const sy = Math.abs(dy) < 0.001 ? Infinity : (from.h / 2) / Math.abs(dy);
+  const s = Math.min(sx, sy);
+  return { x: a.x + dx * s, y: a.y + dy * s };
+}
+function line(a, b) {
+  const el = document.createElementNS(SVG_NS, "line");
+  el.setAttribute("x1", a.x); el.setAttribute("y1", a.y);
+  el.setAttribute("x2", b.x); el.setAttribute("y2", b.y);
+  el.setAttribute("stroke", "#6b7a68"); el.setAttribute("stroke-width", "2");
+  wires.appendChild(el);
+}
+function label(text, at) {
+  const el = document.createElementNS(SVG_NS, "text");
+  el.setAttribute("x", at.x); el.setAttribute("y", at.y);
+  el.setAttribute("text-anchor", "middle");
+  el.setAttribute("dominant-baseline", "middle");
+  el.setAttribute("font-size", "16");
+  el.setAttribute("font-weight", "bold");
+  el.setAttribute("fill", "#1f4d32");
+  el.setAttribute("stroke", "#f8f1e3");
+  el.setAttribute("stroke-width", "5");
+  el.setAttribute("paint-order", "stroke");
+  el.textContent = text;
+  wires.appendChild(el);
+}
+function along(a, b, t) {
+  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+}
+
+for (const link of DATA.links) {
+  const from = box(link.from), rel = box(link.rel), to = box(link.to);
+  const f1 = attach(from, rel);
+  const r1 = attach(rel, from);
+  const r2 = attach(rel, to);
+  const t1 = attach(to, rel);
+  line(f1, r1);
+  line(r2, t1);
+  label(link.a, along(f1, r1, 0.58));
+  label(link.b, along(t1, r2, 0.58));
+}
+document.title = "LAYOUT OK";
+</script>
+</body>
+</html>

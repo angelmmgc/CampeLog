@@ -1,0 +1,19 @@
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Dependencias PHP y Node
+api/vendor/
+node_modules/
+
+# Temporales, logs y caché
+*.log
+.DS_Store
+Thumbs.db
+.phpunit.result.cache
+
+# Editores / IDE (ajusta si usas uno concreto)
+.vscode/
+.idea/
+*.swp

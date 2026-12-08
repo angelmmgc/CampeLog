@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="940" viewBox="0 0 1240 940">
+<rect width="1240" height="940" fill="#ffffff"/>
+<defs><style>text{font-family:"Liberation Sans",Arial,sans-serif;fill:#1a1a1a;}.sys{fill:#fbfcfe;stroke:#2f5d8a;stroke-width:2.4;}.pkg{fill:#eef4fb;stroke:#7f9fc4;stroke-width:1.4;}.pkt{font-size:13px;font-weight:bold;fill:#2f5d8a;}.uc{fill:#ffffff;stroke:#2f5d8a;stroke-width:1.5;}.uct{font-size:11px;text-anchor:middle;dominant-baseline:middle;}.act{fill:none;stroke:#333333;stroke-width:2.2;stroke-linecap:round;}.actn{font-size:13.5px;font-weight:bold;text-anchor:middle;}.assoc{stroke:#7b8493;stroke-width:1.15;fill:none;stroke-linecap:round;}.gen{stroke:#2f5d8a;stroke-width:1.4;fill:none;}.sysn{font-size:15px;font-weight:bold;text-anchor:middle;fill:#2f5d8a;}.note{font-size:11px;fill:#5a6857;}</style></defs>
+<rect x="300" y="30" width="650" height="850" rx="12" class="sys"/>
+<text x="625" y="57" class="sysn">Sistema CamperLog</text>
+<rect x="315" y="70" width="620" height="100" rx="6" class="pkg"/>
+<text x="330" y="92" class="pkt">Paginas publicas</text>
+<rect x="315" y="180" width="620" height="90" rx="6" class="pkg"/>
+<text x="330" y="202" class="pkt">Autenticacion</text>
+<rect x="315" y="280" width="620" height="90" rx="6" class="pkg"/>
+<text x="330" y="302" class="pkt">Vehiculo y documentacion</text>
+<rect x="315" y="385" width="620" height="100" rx="6" class="pkg"/>
+<text x="330" y="407" class="pkt">Viajes y seguimiento GPS</text>
+<rect x="315" y="495" width="620" height="100" rx="6" class="pkg"/>
+<text x="330" y="517" class="pkt">Gastos y consultas</text>
+<rect x="315" y="605" width="620" height="90" rx="6" class="pkg"/>
+<text x="330" y="627" class="pkt">Mantenimiento y averias</text>
+<rect x="315" y="715" width="620" height="105" rx="6" class="pkg"/>
+<text x="330" y="737" class="pkt">Administracion</text>
+<line x1="150.0" y1="75.0" x2="270.0" y2="100.0" class="assoc"/>
+<line x1="270.0" y1="100.0" x2="445.0" y2="100.0" class="assoc"/>
+<line x1="445.0" y1="100.0" x2="445.0" y2="106.0" class="assoc"/>
+<line x1="270.0" y1="100.0" x2="625.0" y2="100.0" class="assoc"/>
+<line x1="625.0" y1="100.0" x2="625.0" y2="106.0" class="assoc"/>
+<line x1="270.0" y1="100.0" x2="805.0" y2="100.0" class="assoc"/>
+<line x1="805.0" y1="100.0" x2="805.0" y2="106.0" class="assoc"/>
+<line x1="150.0" y1="430.0" x2="275.0" y2="430.0" class="assoc"/>
+<line x1="275.0" y1="205.0" x2="275.0" y2="620.0" class="assoc"/>
+<line x1="275.0" y1="193.0" x2="625.0" y2="193.0" class="assoc"/>
+<line x1="445.0" y1="193.0" x2="445.0" y2="211.0" class="assoc"/>
+<line x1="625.0" y1="193.0" x2="625.0" y2="211.0" class="assoc"/>
+<line x1="275.0" y1="293.0" x2="625.0" y2="293.0" class="assoc"/>
+<line x1="445.0" y1="293.0" x2="445.0" y2="311.0" class="assoc"/>
+<line x1="625.0" y1="293.0" x2="625.0" y2="311.0" class="assoc"/>
+<line x1="275.0" y1="403.0" x2="805.0" y2="403.0" class="assoc"/>
+<line x1="445.0" y1="403.0" x2="445.0" y2="421.0" class="assoc"/>
+<line x1="625.0" y1="403.0" x2="625.0" y2="421.0" class="assoc"/>
+<line x1="805.0" y1="403.0" x2="805.0" y2="421.0" class="assoc"/>
+<line x1="275.0" y1="513.0" x2="805.0" y2="513.0" class="assoc"/>
+<line x1="445.0" y1="513.0" x2="445.0" y2="531.0" class="assoc"/>
+<line x1="625.0" y1="513.0" x2="625.0" y2="531.0" class="assoc"/>
+<line x1="805.0" y1="513.0" x2="805.0" y2="531.0" class="assoc"/>
+<line x1="275.0" y1="618.0" x2="625.0" y2="618.0" class="assoc"/>
+<line x1="445.0" y1="618.0" x2="445.0" y2="636.0" class="assoc"/>
+<line x1="625.0" y1="618.0" x2="625.0" y2="636.0" class="assoc"/>
+<line x1="150.0" y1="755.0" x2="445.0" y2="746.0" class="assoc"/>
+<line x1="150.0" y1="755.0" x2="625.0" y2="746.0" class="assoc"/>
+<line x1="172" y1="733" x2="172" y2="480" class="gen"/>
+<polygon points="172,480 165,466 179,466" fill="white" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="185" y="630" class="note">hereda</text>
+<ellipse cx="445" cy="130" rx="88" ry="24" class="uc"/>
+<text x="445" y="130" class="uct">CU-01  Ver pagina de inicio</text>
+<ellipse cx="625" cy="130" rx="88" ry="24" class="uc"/>
+<text x="625" y="130" class="uct">CU-02  Ver pagina «Acerca de»</text>
+<ellipse cx="805" cy="130" rx="88" ry="24" class="uc"/>
+<text x="805" y="130" class="uct">CU-03  Registrarse como usuario</text>
+<ellipse cx="445" cy="235" rx="88" ry="24" class="uc"/>
+<text x="445" y="235" class="uct">CU-04  Autenticarse</text>
+<ellipse cx="625" cy="235" rx="88" ry="24" class="uc"/>
+<text x="625" y="235" class="uct">CU-05  Cerrar sesion</text>
+<ellipse cx="445" cy="335" rx="88" ry="24" class="uc"/>
+<text x="445" y="335" class="uct">CU-06  Gestionar vehiculo</text>
+<ellipse cx="625" cy="335" rx="88" ry="24" class="uc"/>
+<text x="625" y="335" class="uct">CU-07  Gestionar documentacion e ITV</text>
+<ellipse cx="445" cy="445" rx="88" ry="24" class="uc"/>
+<text x="445" y="445" class="uct">CU-08  Iniciar viaje</text>
+<ellipse cx="625" cy="445" rx="88" ry="24" class="uc"/>
+<text x="625" y="445" class="uct">CU-09  Registrar posiciones GPS</text>
+<ellipse cx="805" cy="445" rx="88" ry="24" class="uc"/>
+<text x="805" y="445" class="uct">CU-10  Finalizar viaje y calcular km</text>
+<ellipse cx="445" cy="555" rx="88" ry="24" class="uc"/>
+<text x="445" y="555" class="uct">CU-11  Registrar gasto</text>
+<ellipse cx="625" cy="555" rx="88" ry="24" class="uc"/>
+<text x="625" y="555" class="uct">CU-14  Consultar panel y alertas</text>
+<ellipse cx="805" cy="555" rx="88" ry="24" class="uc"/>
+<text x="805" y="555" class="uct">CU-15  Consultar informes y gastos</text>
+<ellipse cx="445" cy="660" rx="88" ry="24" class="uc"/>
+<text x="445" y="660" class="uct">CU-12  Registrar mantenimiento</text>
+<ellipse cx="625" cy="660" rx="88" ry="24" class="uc"/>
+<text x="625" y="660" class="uct">CU-13  Registrar averia</text>
+<ellipse cx="445" cy="770" rx="88" ry="24" class="uc"/>
+<text x="445" y="770" class="uct">CU-16  Gestionar usuarios y roles</text>
+<ellipse cx="625" cy="770" rx="88" ry="24" class="uc"/>
+<text x="625" y="770" class="uct">CU-17  Exportar datos</text>
+<circle cx="130" cy="73" r="10" class="act"/><line x1="130" y1="83" x2="130" y2="109" class="act"/><line x1="112" y1="94" x2="148" y2="94" class="act"/><line x1="130" y1="109" x2="115" y2="137" class="act"/><line x1="130" y1="109" x2="145" y2="137" class="act"/><text x="130" y="157" class="actn">Visitante</text>
+<circle cx="130" cy="418" r="10" class="act"/><line x1="130" y1="428" x2="130" y2="454" class="act"/><line x1="112" y1="439" x2="148" y2="439" class="act"/><line x1="130" y1="454" x2="115" y2="482" class="act"/><line x1="130" y1="454" x2="145" y2="482" class="act"/><text x="130" y="502" class="actn">Usuario</text>
+<circle cx="130" cy="753" r="10" class="act"/><line x1="130" y1="763" x2="130" y2="789" class="act"/><line x1="112" y1="774" x2="148" y2="774" class="act"/><line x1="130" y1="789" x2="115" y2="817" class="act"/><line x1="130" y1="789" x2="145" y2="817" class="act"/><text x="130" y="837" class="actn">Administrador</text>
+</svg>
