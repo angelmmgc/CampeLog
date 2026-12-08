@@ -1,0 +1,98 @@
+@layer pages {
+  .auth-content {
+    min-height: 100vh;
+    padding: 0 24px;
+  }
+
+  login-page {
+    display: block;
+  }
+
+  .login-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 36px;
+    max-width: 400px;
+    margin: auto;
+    padding: 40px 0;
+  }
+
+  .register-layout {
+    min-height: 0;
+    justify-content: flex-start;
+    max-width: 440px;
+    padding: 48px 0 24px;
+  }
+
+  .login-brand .logo {
+    font-size: 40px;
+  }
+
+  .login-brand p + p {
+    margin-top: 8px;
+    max-width: 42ch;
+    line-height: 1.5;
+  }
+
+  .login-form h2 {
+    font-size: 28px;
+    margin-bottom: 28px;
+  }
+
+  .login-form .full {
+    margin-top: 4px;
+  }
+
+  .login-form .text-link {
+    display: block;
+    margin: 20px auto 0;
+    text-align: center;
+  }
+
+  .login-form .demo-note {
+    text-align: center;
+  }
+
+  .auth-switch {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .auth-link {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 0;
+  }
+
+  .auth-link:hover,
+  .text-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 639px) {
+    .auth-content {
+      padding: 0 20px;
+    }
+
+    .login-layout {
+      padding: 32px 0;
+    }
+
+    .register-layout {
+      padding-top: 32px;
+    }
+
+    .login-brand .logo {
+      font-size: 34px;
+    }
+
+    .login-form h2 {
+      font-size: 25px;
+    }
+  }
+}

@@ -1,0 +1,1264 @@
+@layer layout {
+  .layout {
+    min-height: 100vh;
+  }
+
+  cl-app-sidebar {
+    display: none;
+  }
+
+  .content {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 20px 110px;
+  }
+
+  cl-mobile-nav {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 10;
+  }
+
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    padding: 8px 8px 16px;
+  }
+
+  .bottom-nav a {
+    min-height: 44px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .bottom-nav a.active {
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  @media (min-width: 1024px) {
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+    }
+
+    cl-mobile-nav {
+      display: none;
+    }
+
+    cl-app-sidebar {
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+    }
+
+    .content {
+      padding: 0 24px 40px;
+      max-width: 1152px;
+    }
+  }
+}
+
+@layer pages {
+  /* Navegación privada */
+  .brand {
+    padding: 28px 24px;
+  }
+
+  .brand .logo {
+    display: inline-block;
+    font-size: 1.5rem;
+  }
+
+  .brand p {
+    margin-top: 4px;
+  }
+
+  .side-nav {
+    flex: 1;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+  }
+
+  .side-nav a {
+    min-height: 44px;
+    text-align: left;
+    padding: 0 16px;
+    border-radius: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .side-nav a:hover {
+    background: var(--secondary);
+    color: var(--fg);
+  }
+
+  .side-nav a.active {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .nav-label {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 24px 16px 8px;
+  }
+
+  .profile {
+    margin: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--secondary);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: calc(100% - 24px);
+    text-align: left;
+  }
+
+  .profile:hover {
+    background: var(--track);
+  }
+
+  .profile.active {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .profile.active .muted {
+    color: inherit;
+    opacity: 0.8;
+  }
+
+  .profile.active .avatar {
+    background: var(--on-primary);
+    color: var(--primary);
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--on-primary);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Cabeceras */
+  .page-head {
+    padding: 32px 0 16px;
+  }
+
+  .page-head h2 {
+    font-size: 1.6rem;
+  }
+
+  .dashboard-head {
+    padding-top: 32px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .dashboard-head p {
+    font-size: 14px;
+  }
+
+  .dashboard-head h2 {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+  .dashboard-head .btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 20px;
+  }
+
+  /* Dashboard */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .dashboard-grid {
+    display: grid;
+    gap: 24px;
+  }
+
+  .recent-panel,
+  .dashboard-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .recent-panel {
+    height: 420px;
+  }
+
+  .panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+  }
+
+  .dashboard-grid h3 {
+    font: 700 18px/28px var(--font-display);
+    color: var(--fg);
+  }
+
+  .panel-heading a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--primary);
+  }
+
+  .panel-heading a:hover {
+    text-decoration: underline;
+  }
+
+  .panel-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .recent-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .recent-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .recent-row:last-child {
+    border: 0;
+  }
+
+  a.recent-row {
+    transition: background 0.15s ease;
+  }
+
+  a.recent-row:hover {
+    background: var(--bg);
+  }
+
+  .trip-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .trip-name b {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+  }
+
+  .trip-name p {
+    font-size: 12px;
+  }
+
+  .trip-distance {
+    display: none;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .trip-distance > span {
+    width: 64px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 14px;
+  }
+
+  .trip-cost {
+    font: 700 16px var(--font-display);
+    white-space: nowrap;
+  }
+
+  .right-panels {
+    display: grid;
+    gap: 24px;
+  }
+
+  .dashboard-panel {
+    height: 228px;
+    padding: 16px;
+  }
+
+  .dashboard-panel h3 {
+    margin-bottom: 12px;
+  }
+
+  .alert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Viajes */
+  .trips-head {
+    padding: 32px 0 16px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .trips-head h2 {
+    font-size: 1.6rem;
+  }
+
+  .trips-head .btn {
+    padding: 0 18px;
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 16px;
+    scrollbar-width: none;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    background: var(--card);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .filter-chip:hover {
+    background: var(--secondary);
+  }
+
+  .filter-chip.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .filter-count {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--secondary);
+    color: var(--muted);
+  }
+
+  .filter-chip.active .filter-count {
+    background: oklch(0.97 0.02 85 / 0.2);
+    color: inherit;
+  }
+
+  .trip-grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  cl-trip-card {
+    display: block;
+  }
+
+  .trip-card {
+    position: relative;
+    display: block;
+    height: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+
+  .trip-card:hover {
+    border-color: oklch(0.78 0.04 85);
+    box-shadow: 0 10px 28px oklch(0.24 0.04 150 / 0.08);
+    transform: translateY(-1px);
+  }
+
+  .trip-card:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px oklch(0.38 0.07 155 / 0.15);
+  }
+
+  .trip-card-link {
+    color: inherit;
+  }
+
+  .trip-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+
+  .trip-edit,
+  .trip-delete {
+    position: absolute;
+    bottom: 8px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    color: var(--muted);
+    background: transparent;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .trip-edit {
+    right: 52px;
+  }
+
+  .trip-delete {
+    right: 12px;
+  }
+
+  .trip-edit:hover,
+  .trip-edit:focus-visible {
+    background: oklch(0.38 0.07 155 / 0.1);
+    color: var(--primary);
+  }
+
+  .trip-delete:hover,
+  .trip-delete:focus-visible {
+    background: oklch(0.68 0.17 50 / 0.12);
+    color: var(--danger);
+  }
+
+  .trip-edit cl-icon svg,
+  .trip-delete cl-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .trip-card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .trip-card h3 {
+    font: 700 18px/1.25 var(--font-display);
+    color: var(--fg);
+    overflow-wrap: anywhere;
+  }
+
+  .trip-card .tag {
+    flex-shrink: 0;
+  }
+
+  .trip-destination,
+  .trip-date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .trip-card cl-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .trip-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: 16px;
+    padding-top: 12px;
+    padding-right: 96px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .trip-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .trip-chevron {
+    margin-left: auto;
+  }
+
+  /* Detalle del viaje */
+  .trip-detail-head {
+    padding: 24px 0 8px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .back-link:hover {
+    color: var(--fg);
+  }
+
+  .back-link cl-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .trip-detail-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .trip-detail-title h2 {
+    font-size: 1.7rem;
+    line-height: 1.15;
+  }
+
+  .trip-detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+
+  .trip-detail-actions .btn {
+    flex-shrink: 0;
+  }
+
+  .trip-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .trip-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .trip-detail-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .trip-detail-meta cl-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .trip-notes {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--secondary);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .trip-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0 24px;
+  }
+
+  .trip-summary-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+
+  .trip-summary-card p {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .trip-summary-card strong {
+    display: block;
+    margin-top: 4px;
+    font: 800 24px/1.1 var(--font-display);
+    color: var(--fg);
+  }
+
+  .trip-summary-card small {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .trip-detail-grid {
+    display: grid;
+    gap: 24px;
+  }
+
+  .tracker-card {
+    background: linear-gradient(150deg, var(--primary), var(--primary-2));
+    color: var(--on-primary);
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  .tracker-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tracker-icon {
+    background: oklch(0.97 0.02 85 / 0.16);
+    color: inherit;
+  }
+
+  .tracker-kicker {
+    opacity: 0.8;
+    margin-bottom: 2px;
+  }
+
+  .tracker-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .tracker-mode {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 99px;
+    background: oklch(0.97 0.02 85 / 0.16);
+    white-space: nowrap;
+  }
+
+  .km-live {
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin: 18px 0 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tracker-unit {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-top: 4px;
+  }
+
+  .tracker-hint {
+    font-size: 13px;
+    opacity: 0.86;
+    margin: 14px 0 16px;
+  }
+
+  .tracker-card .btn {
+    width: 100%;
+  }
+
+  .tracker-card .btn-outline {
+    background: transparent;
+    border-color: oklch(0.97 0.02 85 / 0.35);
+    color: var(--on-primary);
+  }
+
+  .tracker-card .btn-outline:hover {
+    background: oklch(0.97 0.02 85 / 0.12);
+  }
+
+  .live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid oklch(0.97 0.02 85 / 0.55);
+    animation: tracker-pulse 1.8s ease-out infinite;
+  }
+
+  @keyframes tracker-pulse {
+    0% {
+      transform: scale(0.7);
+      opacity: 0.9;
+    }
+
+    70%,
+    100% {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+  }
+
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .section-heading h3 {
+    font: 700 18px/1.3 var(--font-display);
+    color: var(--fg);
+  }
+
+  .route-history {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .route-day-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .route-day-head h3 {
+    font: 700 14px/1.3 var(--font-display);
+    color: var(--fg);
+  }
+
+  cl-route-card {
+    display: block;
+  }
+
+  .route-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+
+  .route-card .ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .route-card b {
+    display: block;
+    font-size: 14px;
+  }
+
+  .route-km {
+    font: 700 15px var(--font-display);
+    white-space: nowrap;
+  }
+
+  .route-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    color: var(--muted);
+    background: transparent;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .route-delete:hover,
+  .route-delete:focus-visible {
+    background: oklch(0.68 0.17 50 / 0.12);
+    color: var(--danger);
+  }
+
+  .route-delete cl-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .tracker-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Gastos */
+  .expenses-page .btn-primary {
+    margin-top: 0;
+  }
+
+  .expenses-toolbar {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 16px 0 20px;
+  }
+
+  .expense-filter {
+    max-width: 340px;
+    margin-bottom: 0;
+  }
+
+  .expenses-toolbar .btn {
+    margin-left: auto;
+  }
+
+  .expense-overview {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .expense-total-card .num.big {
+    margin-top: 6px;
+  }
+
+  .expense-category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .expense-category-list .empty {
+    padding: 8px;
+  }
+
+  .expense-category .category-label {
+    margin-bottom: 6px;
+  }
+
+  .expenses-list-head {
+    margin-top: 26px;
+  }
+
+  .expense-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .trip-expenses-section {
+    margin-top: 28px;
+  }
+
+  .trip-expenses-section .section-heading {
+    align-items: center;
+  }
+
+  .grid-2 {
+    display: grid;
+    gap: 24px;
+    padding-top: 24px;
+  }
+
+  .grid-4 {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  /* Administración */
+  .admin-grid {
+    display: grid;
+    gap: 24px;
+  }
+
+  .admin-users {
+    height: 520px;
+  }
+
+  .admin-head {
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .user-actions {
+    display: flex;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .admin-grid h3 {
+    font: 700 18px/28px var(--font-display);
+    color: var(--fg);
+  }
+
+  .table-search {
+    padding: 0 20px;
+  }
+
+  .ticket {
+    border-bottom: 1px solid var(--border);
+    padding: 0 0 12px;
+    font-size: 13px;
+  }
+
+  .ticket .row {
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .ticket .tag {
+    font-size: 11px;
+  }
+
+  .ticket .btn-small {
+    margin-top: 8px;
+  }
+
+  .ticket-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Perfil y ajustes */
+  .settings-grid {
+    display: grid;
+    gap: 40px;
+    max-width: 900px;
+  }
+
+  .settings-section h3 {
+    font: 700 20px var(--font-display);
+    color: var(--fg);
+    margin-bottom: 24px;
+  }
+
+  .settings-section .btn-primary {
+    margin-top: 12px;
+  }
+
+  .profile-result {
+    margin-top: 12px;
+  }
+
+  /* Menú móvil */
+  .mobile-menu {
+    position: relative;
+    align-self: center;
+  }
+
+  .mobile-menu summary {
+    cursor: pointer;
+    font-size: 24px;
+    list-style: none;
+  }
+
+  .mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu nav {
+    position: absolute;
+    top: 36px;
+    right: 0;
+    width: 180px;
+    padding: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    z-index: 10;
+  }
+
+  .mobile-menu a {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .mobile-menu a:hover {
+    background: var(--secondary);
+  }
+
+  /* Documentación del vehículo */
+  .doc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .recent-row {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+    }
+
+    .trip-distance {
+      display: flex;
+    }
+
+    .trip-summary {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .expense-overview {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      align-items: start;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .trip-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .dashboard-head {
+      padding-top: 40px;
+    }
+
+    .dashboard-head h2 {
+      font-size: 36px;
+    }
+
+    .dashboard-grid {
+      height: 520px;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .recent-panel {
+      height: 100%;
+    }
+
+    .right-panels {
+      min-height: 0;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-panel {
+      height: auto;
+      min-height: 0;
+    }
+
+    .trip-detail-grid {
+      grid-template-columns: 340px minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .trip-detail-head {
+      padding-top: 40px;
+    }
+
+    .trip-detail-title h2 {
+      font-size: 2rem;
+    }
+
+    .page-head {
+      padding-top: 40px;
+    }
+
+    .page-head h2 {
+      font-size: 2.2rem;
+    }
+
+    .grid-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .admin-grid {
+      height: 520px;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .settings-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .kpis {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .start-label {
+      display: none;
+    }
+
+    .content {
+      min-width: 0;
+    }
+
+    .trips-head {
+      align-items: stretch;
+    }
+
+    .trips-head .btn {
+      width: 100%;
+    }
+
+    .trip-detail-actions {
+      width: 100%;
+      margin-left: 0;
+    }
+
+    .trip-detail-actions .btn {
+      flex: 1;
+      justify-content: center;
+    }
+
+    .list div {
+      gap: 12px;
+    }
+
+    .list div b {
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .kpi {
+      padding: 16px;
+    }
+
+    .grid-2,
+    .grid-4 {
+      grid-template-columns: 1fr;
+    }
+
+    .expenses-toolbar {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .expense-filter {
+      max-width: none;
+    }
+
+    .expenses-toolbar .btn {
+      margin-left: 0;
+      width: 100%;
+    }
+
+    .expense-row {
+      flex-wrap: wrap;
+    }
+
+    .expense-actions {
+      margin-left: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trip-card {
+      transition: none;
+    }
+
+    .trip-card:hover {
+      transform: none;
+    }
+
+    .live-dot::after {
+      animation: none;
+    }
+  }
+}

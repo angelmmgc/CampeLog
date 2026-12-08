@@ -1,0 +1,24 @@
+@layer tokens, base, components, layout, pages, utilities;
+
+@layer tokens {
+  :root {
+    --bg: oklch(0.96 0.02 85);
+    --card: oklch(0.99 0.01 85);
+    --fg: oklch(0.24 0.04 150);
+    --muted: oklch(0.5 0.03 140);
+    --primary: oklch(0.38 0.07 155);
+    --primary-2: oklch(0.28 0.06 160);
+    --accent: oklch(0.68 0.17 50);
+    --on-primary: oklch(0.97 0.02 85);
+    --secondary: oklch(0.91 0.04 85);
+    --border: oklch(0.86 0.03 85);
+    --track: oklch(0.92 0.025 85);
+    --danger: #d0402b;
+    --warn: #f0b73e;
+    --radius: 16px;
+    --radius-lg: 24px;
+    --font-display: "Bricolage Grotesque", sans-serif;
+    --font-body: "Figtree", sans-serif;
+    --shadow-float: 0 20px 60px oklch(0.24 0.04 150 / 0.18);
+  }
+}
