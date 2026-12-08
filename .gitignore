@@ -4,7 +4,8 @@
 !.env.example
 
 # Dependencias PHP y Node
-api/vendor/
+backend/vendor/
+vendor/
 node_modules/
 
 # Temporales, logs y caché

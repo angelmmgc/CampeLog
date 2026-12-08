@@ -2,14 +2,14 @@
 
 Aplicación web full-stack para el registro y gestión de viajes, rutas GPS, gastos, mantenimiento, averías y documentación de autocaravanas, desarrollada como proyecto de DAW / FCT.
 
-Evoluciona desde la maqueta frontend (`camperlogV4`) hacia un sistema completo con arquitectura modular: frontend en JavaScript vanilla (ES Modules y Web Components), backend en **PHP 8.3** (API REST, JWT, PDO) y base de datos relacional en **PostgreSQL 16**.
+Evoluciona desde la maqueta frontend (`camperlogV4`) hacia un sistema completo con arquitectura modular: frontend en JavaScript vanilla (ES Modules y Web Components), backend en **PHP 8.6** (API REST, JWT, PDO) y base de datos relacional en **PostgreSQL 16**.
 
 ## Arquitectura general
 
 El proyecto se organiza como un monolito modular con separación clara de responsabilidades:
 
 * **Base de datos (`database/`):** Esquema relacional en PostgreSQL 16 (13 tablas, 12 claves foráneas, 10 permisos, 17 asignaciones rol-permiso y datos semilla).
-* **Backend (`backend/`):** API REST en PHP 8.3 estructurada en capas (`Config`, `Auth`, `Middleware`, `Controllers`, `Services`, `Repositories`) con autenticación JWT y acceso a datos mediante PDO.
+* **Backend (`backend/`):** API REST en PHP 8.6 **sin framework**, estructurada en capas (`Config`, `Core`, `Auth`, `Middleware`, `Controllers`, `Services`, `Repositories`) con autenticación JWT propia (HS256) y acceso a datos mediante PDO.
 * **Frontend (`frontend/`):** Aplicación multi-entrada (`index.html`, `login.html`, `app.html`) construida con JavaScript vanilla, ES Modules y Web Components con light DOM, sin *bundler* ni dependencias de ejecución pesadas.
 * **Documentación (`docs/`):** Memoria técnica, requisitos y documentación del proyecto.
 
@@ -78,7 +78,7 @@ Las rutas privadas se cargan con `import()` diferido desde `js/main-app.js`. El 
 
 ## Acceso y persistencia actual
 
-Durante la fase de integración con el backend en PHP 8.3 + PostgreSQL 16, el frontend conserva su capa de servicios (`js/data/services.js`) y cliente HTTP (`js/core/http.js`), apoyándose en `localStorage` para los módulos persistentes y datos de ejemplo cuando se trabaja sin backend conectado:
+Durante la fase de integración con el backend en PHP 8.6 + PostgreSQL 16, el frontend conserva su capa de servicios (`js/data/services.js`) y cliente HTTP (`js/core/http.js`), apoyándose en `localStorage` para los módulos persistentes y datos de ejemplo cuando se trabaja sin backend conectado:
 
 * El correo debe existir en `camperlog.users`; en modo maqueta la contraseña no se valida.
 * El registro crea el usuario y guarda un registro pendiente solo para rellenar el correo; después redirige a `login.html?registrado=1`.
@@ -213,7 +213,7 @@ La ficha del vehículo se puede editar y los documentos se gestionan por separad
 
 ## Base de datos y backend previsto
 
-El diseño completo del sistema está documentado en `docs/`. Los scripts en `database/` crean el esquema **PostgreSQL 16** con 13 tablas, 12 claves foráneas, 10 permisos, 17 asignaciones rol-permiso y datos iniciales alineados con la maqueta. La API REST en `backend/` usa **PHP 8.3**, PDO y autenticación **JWT**.
+El diseño completo del sistema está documentado en `docs/`. Los scripts en `database/` crean el esquema **PostgreSQL 16** con 13 tablas, 12 claves foráneas, 10 permisos, 17 asignaciones rol-permiso y datos iniciales alineados con la maqueta. La API REST en `backend/` usa **PHP 8.6**, PDO y autenticación **JWT**.
 
 ## Estructura del repositorio
 
@@ -297,3 +297,4 @@ camperlog/
 * **CSS por capas:** `@layer tokens, base, components, layout, pages, utilities` evita conflictos de especificidad y mantiene el orden de carga.
 * **Estado mínimo:** Solo la sesión, los viajes, las rutas, los gastos, el mantenimiento, las averías y el vehículo se persisten en `localStorage`. El resto de datos de ejemplo son un clon mutable en memoria que se reinicia en cada recarga.
 * **Configuración por entorno:** Las variables sensibles y de conexión a base de datos se gestionan mediante `.env` (plantilla en `.env.example`) y nunca se suben al repositorio.
+* **Backend sin framework:** La API REST se construye a mano en PHP 8.6 sobre las capas `Config`, `Core`, `Auth`, `Middleware`, `Controllers`, `Services` y `Repositories`, con PDO y JWT propio (HS256, mediante `hash_hmac()`). Mantiene la filosofía *sin dependencias* del frontend y permite explicar cada capa en la memoria en lugar de ocultarlas detrás de un framework.

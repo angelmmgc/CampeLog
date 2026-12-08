@@ -1,0 +1,21 @@
+{
+    "name": "camperlog/backend",
+    "description": "API REST de CamperLog - PHP 8.6 sin framework",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "CamperLog\\": "src/"
+        }
+    },
+    "scripts": {
+        "serve": "php -S localhost:8080 -t public",
+        "lint": "find src public -name '*.php' -exec php -l {} \\;"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
