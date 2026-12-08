@@ -1,5 +1,6 @@
-import "./layout/public-nav.js";
-import "./layout/public-footer.js";
+
+import "./layaout/public-footer.js";
+import "./layaout/public-nav.js";
 import { createRouter } from "./core/router.js";
 
 const outlet = document.querySelector("#outlet");
